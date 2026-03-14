@@ -1,0 +1,32 @@
+version: "3"
+services:
+  app:
+    build: .
+    container_name: zen-todo
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/zentodo
+      - JWT_SECRET=your_jwt_secret_here
+      - NODE_ENV=development
+      - PORT=9000
+    ports:
+      - "9000:9000"
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  db:
+    image: postgres:13-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: zentodo
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

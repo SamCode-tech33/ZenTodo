@@ -1,0 +1,46 @@
+### GET /
+GET http://localhost:9000
+
+### POST /auth/register
+POST http://localhost:9000/auth/register
+Content-Type: application/json
+
+{
+    "username": "zenwind@gmail.com",
+    "password": "123456789"
+}
+
+### POST /auth/login
+POST http://localhost:9000/auth/login
+Content-Type: application/json
+
+{
+    "username": "zenwind@gmail.com",
+    "password": "123456789"
+}
+
+### GET /todos fetch all todos (protected)
+GET http://localhost:9000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzczNDYxMDU0LCJleHAiOjE3NzM1NDc0NTR9.jcNTD8r4YHy5CVK9MDuprkHErBVUxVLjRrmy0VxkCwU
+
+### POST /todos (protected)
+POST http://localhost:9000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzczNDYxMDU0LCJleHAiOjE3NzM1NDc0NTR9.jcNTD8r4YHy5CVK9MDuprkHErBVUxVLjRrmy0VxkCwU
+Content-Type: application/json
+
+{
+    "task": "Finish the coding project"
+}
+
+### Update a todo PUT /todos/:id (protected)
+PUT http://localhost:9000/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzczNDYxMDU0LCJleHAiOjE3NzM1NDc0NTR9.jcNTD8r4YHy5CVK9MDuprkHErBVUxVLjRrmy0VxkCwU
+Content-Type: application/json
+
+{
+    "completed": 1
+}
+
+### Delete a todo DELETE /todos/:id (protected)
+DELETE http://localhost:9000/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzczNDYxMDU0LCJleHAiOjE3NzM1NDc0NTR9.jcNTD8r4YHy5CVK9MDuprkHErBVUxVLjRrmy0VxkCwU
