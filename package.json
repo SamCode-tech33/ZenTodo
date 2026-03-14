@@ -1,7 +1,7 @@
 {
   "name": "zentodo",
   "version": "1.0.0",
-  "description": "A dockerized ful-stack application that uses a NodeJS backedn, a PostgreSQL database, a Prisma ORM, and JWT authentication.",
+  "description": "A dockerized full-stack application that uses a NodeJS backend, a PostgreSQL database, a Prisma ORM, and JWT authentication.",
   "main": "index.js",
   "scripts": {
     "dev": "node --watch --env-file=.env --experimental-strip-types --experimental-sqlite ./src/server.js",
